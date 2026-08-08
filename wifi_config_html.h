@@ -18,16 +18,30 @@ const char wifi_config_html[] PROGMEM = R"=====(
         label { display: block; margin-bottom: 0.4rem; color: #444; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
         input { width: 100%; padding: 12px; border: 2px solid #e1e4e8; border-radius: 8px; box-sizing: border-box; font-size: 1rem; transition: all 0.2s; }
         input:focus { outline: none; border-color: #2196F3; background: #f8fbff; }
+        
         button { width: 100%; background: #2196F3; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3); transition: all 0.2s; }
         button:hover { background: #1976D2; transform: translateY(-1px); }
         button:active { transform: translateY(0); }
+
+        /* Divider */
+        .divider { display: flex; align-items: center; text-align: center; color: #a0aec0; margin: 1.8rem 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #e2e8f0; }
+        .divider span { padding: 0 0.75rem; text-transform: uppercase; }
+
+        /* Solitary Switch Mode Section */
+        .mode-switch-box { background: #fffaf0; border: 1.5px dashed #ed8936; border-radius: 12px; padding: 1.2rem; text-align: center; }
+        .mode-switch-desc { color: #c05621; font-size: 0.75rem; margin: 0 0 0.8rem 0; line-height: 1.4; font-weight: 500; }
+        
+        .btn-dash { width: 100%; background: #ed8936; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(237, 137, 54, 0.25); transition: all 0.2s; display: block; text-decoration: none; box-sizing: border-box; }
+        .btn-dash:hover { background: #dd6b20; transform: translateY(-1px); }
+        .btn-dash:active { transform: translateY(0); }
+
         .footer { margin-top: 2rem; font-size: 0.7rem; color: #adb5bd; border-top: 1px solid #eee; padding-top: 1rem; }
     </style>
 </head>
 <body>
     <div class="card">
         <svg class="logo-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21l-1.45-1.45C5.4 14.73 2 11.63 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 4.13-3.4 7.23-8.55 12.05L12 21z" style="display:none;"/>
             <circle cx="12" cy="18" r="2"/>
             <path d="M4.93 10.93a10 10 0 0 1 14.14 0M7.76 13.76a6 6 0 0 1 8.48 0"/>
         </svg>
@@ -46,9 +60,18 @@ const char wifi_config_html[] PROGMEM = R"=====(
             </div>
             <button type="submit">Save Credentials</button>
         </form>
+
+        <div class="divider"><span>OR</span></div>
+
+        <div class="mode-switch-box">
+            <p class="mode-switch-desc">Bypass WiFi setup and control local pins directly in AP mode</p>
+            <a href="/dash" style="text-decoration: none;">
+                <button type="button" class="btn-dash">⚡ Switch to Direct Dash Mode</button>
+            </a>
+        </div>
         
         <div class="footer">
-            WiCo v1.0 | Device will reboot to Slave Mode
+            WiCo v1.0 | Device will reboot to Slave Mode on save
         </div>
     </div>
 </body>

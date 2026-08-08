@@ -75,7 +75,7 @@ const char wifi_control_html[] PROGMEM = R"rawliteral(
 
         async function updateStatus() {
             try {
-                const r = await fetch('/status');
+                const r = await fetch('/api/status');
                 const data = await r.text();
                 const states = data.split(',');
                 
@@ -94,7 +94,7 @@ const char wifi_control_html[] PROGMEM = R"rawliteral(
 
         async function control(d, s) {
             try {
-                await fetch('/control', {
+                await fetch('/api/control', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
                     body: `d=${d}&s=${s}`
